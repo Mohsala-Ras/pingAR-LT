@@ -50,7 +50,7 @@ async function fetchAll(){
 function load(){return fetchAll().then(d=>{LAST=d;set(d)}).catch(e=>{if(!e)return;if(LAST){set({...LAST,ok:false})}else warn("تعذر تحميل البيانات من أودو. تأكد من الاتصال واضغط «تحديث».")})}
 function warn(t){const w=$("warn");w.hidden=!t;w.textContent=t||""}
 function set(d){
- D=d;ME=d.me||ME;{const ol=document.getElementById("odooLink");if(ol)ol.hidden=!!RN[ME.role];}
+ D=d;ME=d.me||ME;{const ol=document.getElementById("odooLink");if(ol)ol.hidden=!!RN[ME.role]&&ME.role!="vp";}
  warn(d.ok?"":"تعذر التحديث من أودو، والمعروض آخر بيانات ناجحة"+(d.at?" ("+new Date(d.at).toLocaleString("en-GB")+")":"")+".");
  PR=(d.proposals||[]).map(p=>{const created=pd(p.created),since=pd(p.stage_since),k=SID[p.stage_id]||SKEY[p.stage]||"proposed";
   return {...p,k,age:created?days(now,created):0,decided:["ok","neg","rej"].includes(k)&&created&&since?days(since,created):null,label:(p.site||p.name),rank:p.cls?p.cls+(p.phase||9):"Z"}});
