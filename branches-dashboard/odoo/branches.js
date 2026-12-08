@@ -43,7 +43,7 @@ async function fetchAll(){
   br[pid].steps.push({name:s.name.replace(/^\d+\.\s*/,""),days:s.x_br_planned_days||null,due:s.date_deadline?d10(s.date_deadline):null,done:done||null,owner:m?m[1].trim():""})});
  return {ok:true,at:new Date().toISOString(),me:{name:si.name,role,uid:si.uid},proposals,branches:Object.values(br)};
 }
-function load(){return fetchAll().then(d=>{LAST=d;set(d)}).catch(e=>{if(!e)return;if(LAST){set({...LAST,ok:false})}else warn("تعذر تحميل البيانات من أودو: "+(e.message||""))})}
+function load(){return fetchAll().then(d=>{LAST=d;set(d)}).catch(e=>{if(!e)return;if(LAST){set({...LAST,ok:false})}else warn("تعذر تحميل البيانات من أودو. تأكد من الاتصال واضغط «تحديث».")})}
 function warn(t){const w=$("warn");w.hidden=!t;w.textContent=t||""}
 function set(d){
  D=d;ME=d.me||ME;
@@ -70,7 +70,7 @@ function draw(){
  const at=D&&D.at?new Date(D.at):null;
  $("meta").innerHTML=`إدارة المشاريع · آخر تحديث ${at?dd(at)+" "+B(at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})):"—"} · المصدر: أودو، مشروع «الفروع المقترحة» ومشاريع تشغيل الفروع`;
  $("foot").textContent=`أنت داخل باسم ${ME.name||""} (${ME.role=="viewer"?"مشاهدة فقط":RN[ME.role]||""}). البيانات تتحدث من أودو كل دقيقتين، والإدخال والتعديل في أودو.`;
- const ins=$("insight");
+ const ins=$("insight");ins.hidden=false;
  if(late.length){const s=late.sort((a,b)=>b.slip-a.slip)[0],st=s.steps[s.cur],ld=days(now,st.due);
   ins.className="insight";ins.innerHTML=`<span class="ic">⚠</span><div><b>${esc(s.name)} متأخر ${B(ld)} يوم في «${esc(st.name)}»</b>${st.owner?`، تابع مع ${esc(st.owner)} اليوم`:""}.${waitAp.length?` و${B(waitAp.length)} مواقع بانتظار الاعتماد.`:""}</div>`;
  }else if(waitAp.length){const o=[...waitAp].sort((a,b)=>b.age-a.age)[0];ins.className="insight";ins.style.borderInlineStartColor="var(--warn)";ins.innerHTML=`<span class="ic">!</span><div><b>${B(waitAp.length)} مواقع بانتظار الاعتماد</b>، أقدمها «${esc(o.label)}» من ${B(o.age)} يوم.</div>`}
@@ -155,6 +155,7 @@ function decide(id,d,reason){
 $("fCity").onchange=e=>{city=e.target.value;openI=-1;draw()};
 document.querySelectorAll("#fState button").forEach(b=>b.onclick=()=>{stF=b.dataset.v;document.querySelectorAll("#fState button").forEach(x=>x.classList.toggle("on",x==b));draw()});
 $("clr").onclick=()=>{city="";stF="";stageF="";$("fCity").value="";document.querySelectorAll("#fState button").forEach((x,i)=>x.classList.toggle("on",i==0));draw()};
+$("insight").hidden=true;
 $("refresh").onclick=()=>load();
 load();
 setInterval(()=>{if(!document.hidden&&!busy&&!rejOpen)load()},120000);
