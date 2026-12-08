@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل الفريق: مسار اعتماد الفروع الجديدة · رسيس</title>
+<style>
+:root{--b:#28423a;--g:#2a8a68;--bg:#f4f6f5;--card:#fff;--ink:#1d2a26;--mut:#5d6b66;--bd:#e3e8e6;--warn:#b7791f;--crit:#c53030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+header{background:var(--b);color:#fff;padding:28px 18px 24px}header .w,main{max-width:900px;margin:auto}
+h1{margin:0 0 6px;font-size:24px}header p{margin:0;opacity:.85;font-size:14px}
+main{padding:18px}section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:18px;color:var(--b)}h3{margin:0 0 6px;font-size:16px}
+.links a{display:inline-block;background:var(--b);color:#fff;text-decoration:none;border-radius:10px;padding:8px 14px;margin:4px 0 4px 8px;font-size:14px}
+.flow{display:grid;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.flow li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--bd);border-radius:12px}
+.flow li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:600}
+.flow b{display:block}.flow span{color:var(--mut);font-size:14px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.role{border:1px solid var(--bd);border-radius:12px;padding:14px;border-top:4px solid var(--g)}
+.role .who{color:var(--mut);font-size:13px;margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+.odoo{background:#e8f3ee;color:#1f6b50}.dash{background:#fdf3e2;color:#8a5a12}
+dl{margin:0}dt{font-weight:600;font-size:13px;color:var(--b);margin-top:6px}dd{margin:0;font-size:14px}
+.step{border-inline-start:3px solid var(--g);padding:4px 14px;margin:14px 0}
+.step ul{margin:4px 0;padding-inline-start:20px}
+.note{background:#fff8eb;border:1px solid #f2dfb5;border-radius:10px;padding:10px 14px;font-size:14px}
+ol.sub{margin:6px 0;padding-inline-start:22px;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:6px 0 24px}
+</style></head><body>
+<header><div class="w"><h1>دليل الفريق: مسار اعتماد الفروع الجديدة</h1><p>إدارة تقنية المعلومات · رسيس · 8 ديسمبر 2026</p></div></header>
+<main>
+<section>
+<p style="margin-top:0">كيف يمشي أي موقع مقترح لفرع جديد، من أول ما يُدخل في أودو إلى أن يصير فرع تحت التشغيل: مين يسوي كل خطوة، ووين يسويها، ووش صلاحيته، وكيف يوصله التنبيه.</p>
+<div class="links"><a href="https://rasees.info/odoo">أودو: مشروع «الفروع المقترحة»</a><a href="https://rasees.info/web/login?redirect=/branches">لوحة الإدارة</a></div>
+</section>
+
+<section><h2>المسار باختصار</h2>
+<ol class="flow">
+<li><div><b>مقترح</b><span>عبدالعزيز الرويس يرفع بطاقة الموقع في أودو.</span></div></li>
+<li><div><b>التفاوض</b><span>ناصر المالكي وعبدالعزيز الرويس يتفاوضون مع المالك ويكتبون الإيجار بعد التفاوض.</span></div></li>
+<li><div><b>اعتماد مدير المشاريع</b><span>ناصر يعتمد، وبعدها فقط يظهر الموقع في لوحة الإدارة ويروح للجنة.</span></div></li>
+<li><div><b>تقييم واعتماد اللجنة</b><span>الرئيس التنفيذي، نائب الرئيس التنفيذي، المدير المالي، مدير المبيعات.</span></div></li>
+<li><div><b>تحت التشغيل</b><span>أودو يفتح مشروع الفرع بخطواته ومسؤوليها تلقائياً.</span></div></li>
+</ol></section>
+
+<section><h2>الأدوار والصلاحيات</h2>
+<div class="roles">
+<div class="role"><h3>رفع المقترح <span class="tag odoo">أودو</span></h3><div class="who">عبدالعزيز الرويس</div><dl><dt>وش يسوي</dt><dd>يضيف بطاقة الموقع في «مقترح» ويعبّي البيانات والصور، ويشارك ناصر في التفاوض.</dd><dt>صلاحيته</dt><dd>إدخال وتعديل البطاقات، بدون أي اعتماد.</dd></dl></div>
+<div class="role"><h3>مدير المشاريع <span class="tag odoo">أودو</span></h3><div class="who">ناصر المالكي</div><dl><dt>وش يسوي</dt><dd>يتفاوض مع عبدالعزيز ويكتب «الإيجار بعد التفاوض»، يعلّم «اعتماد مدير المشاريع»، ينقل الموقع لـ«التقييم»، ويرفع التصميم لاعتماد عبدالمجيد.</dd><dt>صلاحيته</dt><dd>الوحيد اللي يعتمد خانة مدير المشاريع.</dd><dt>التنبيه</dt><dd>تنبيه في أودو عند رفض اللجنة أو اعتمادها.</dd></dl></div>
+<div class="role" style="border-top-color:var(--warn)"><h3>الرئيس التنفيذي <span class="tag dash">اللوحة فقط</span></h3><div class="who">عبدالمجيد</div><dl><dt>وش يسوي</dt><dd>يعتمد أو يرفض الموقع ضمن اللجنة، ويعتمد التصميم اللي يرفعه ناصر.</dd><dt>صلاحيته</dt><dd>خانة الرئيس التنفيذي له وحده.</dd><dt>التنبيه</dt><dd>قسم «بانتظار اعتمادك» في اللوحة.</dd></dl></div>
+<div class="role"><h3>نائب الرئيس التنفيذي <span class="tag odoo">أودو</span> <span class="tag dash">اللوحة</span></h3><div class="who">عبدالله</div><dl><dt>وش يسوي</dt><dd>يعتمد أو يرفض ضمن اللجنة، من أودو أو من اللوحة.</dd><dt>صلاحيته</dt><dd>خانة نائب الرئيس له وحده.</dd><dt>التنبيه</dt><dd>نشاط «اعتماد موقع» في أودو (الجرس والإيميل).</dd></dl></div>
+<div class="role"><h3>المدير المالي <span class="tag odoo">أودو</span> <span class="tag dash">اللوحة</span></h3><div class="who">محمد صديق</div><dl><dt>وش يسوي</dt><dd>يعتمد أو يرفض ضمن اللجنة.</dd><dt>صلاحيته</dt><dd>خانة المالية له وحده.</dd><dt>التنبيه</dt><dd>نشاط «اعتماد موقع» في أودو.</dd></dl></div>
+<div class="role"><h3>مدير المبيعات <span class="tag odoo">أودو</span> <span class="tag dash">اللوحة</span></h3><div class="who">محمد الملحم</div><dl><dt>وش يسوي</dt><dd>يعتمد أو يرفض ضمن اللجنة.</dd><dt>صلاحيته</dt><dd>خانة المبيعات له وحده.</dd><dt>التنبيه</dt><dd>نشاط «اعتماد موقع» في أودو.</dd></dl></div>
+<div class="role"><h3>فريق التشغيل <span class="tag odoo">أودو</span></h3><div class="who">الريم الرويلي، مشعل السليمان</div><dl><dt>وش يسوي</dt><dd>كل واحد ينجز خطوته في مشروع الفرع وينقلها لـ«منجزة».</dd><dt>صلاحيته</dt><dd>مهام مشروع الفرع المسندة له.</dd><dt>التنبيه</dt><dd>تنبيه إسناد المهمة في أودو أول ما ينفتح مشروع الفرع.</dd></dl></div>
+</div></section>
+
+<section><h2>الخطوات بالتفصيل</h2>
+<div class="step"><h3>1. مقترح (عبدالعزيز الرويس)</h3><ul>
+<li>يضيف مهمة جديدة في مشروع «الفروع المقترحة» في عمود «مقترح»، أو يعبّي قالب الإكسل ويرسله لتقنية المعلومات.</li>
+<li>يعبّي «بطاقة تقييم الموقع»: المدينة، الموقع، التصنيف (A ممتاز، B جيد، C ضعيف)، عدد المنافسين وأسماؤهم، المساحة، الإيجار المطلوب، فترة السماح، رقم المالك، رابط الخريطة.</li>
+<li>يرفق صور الموقع والفيديو في البطاقة.</li></ul></div>
+<div class="step"><h3>2. التفاوض (ناصر وعبدالعزيز)</h3><ul>
+<li>ينقلون البطاقة لعمود «التفاوض» ويتفاوضون مع المالك.</li>
+<li>يكتبون «الإيجار المستهدف» و«الإيجار بعد التفاوض» وأي ملاحظة في البطاقة.</li></ul></div>
+<div class="step"><h3>3. اعتماد مدير المشاريع (ناصر)</h3><ul>
+<li>يعلّم خانة «اعتماد مدير المشاريع». قبلها الموقع ما يظهر في لوحة الإدارة، وأودو يرفض نقله للتقييم.</li>
+<li>بعد الاعتماد ينقله لعمود «التقييم».</li></ul></div>
+<div class="step"><h3>4. تقييم واعتماد اللجنة</h3><ul>
+<li>أول ما ينتقل الموقع لـ«التقييم» يوصل لنائب الرئيس والمدير المالي ومدير المبيعات نشاط «اعتماد موقع» في أودو، ويطلع للرئيس التنفيذي في اللوحة.</li>
+<li>كل عضو يعتمد أو يرفض من خانته في أودو أو من قسم «بانتظار اعتمادك» في اللوحة.</li>
+<li>الرفض لازم معه سبب، والموقع ينتقل مباشرة لـ«مرفوض» ويوصل ناصر تنبيه.</li>
+<li>إذا اعتمد الأربعة، ينتقل الموقع تلقائياً لـ«معتمد». كل قرار ينكتب في سجل البطاقة باسم صاحبه ووقته.</li></ul></div>
+<div class="step"><h3>5. تحت التشغيل</h3><ul>
+<li>أودو يفتح مشروع «فرع المدينة: الموقع» تلقائياً، والمواعيد تنحسب من يوم الاعتماد:</li></ul>
+<ol class="sub"><li>إجراءات العقود: الريم الرويلي (3 أيام)</li><li>الرفع المساحي: مشعل السليمان (يومين)</li><li>اعتماد التصميم: عبدالمجيد، ويرفعه له ناصر المالكي (3 أيام)</li><li>بدء تنفيذ الأعمال: مشعل السليمان (يوم)</li><li>تسليم الفرع من المقاول: مشعل السليمان (15 يوم)</li><li>إجراءات التراخيص: مشعل السليمان، تبدأ بعد 10 أيام من بداية التسليم (5 أيام)</li></ol>
+<ul><li>كل مسؤول ينقل خطوته لـ«منجزة» أول ما يخلصها. اللوحة تحسب التأخير تلقائياً وتطلّع المتأخر بالأحمر.</li></ul></div>
+</section>
+
+<section><h2>وش تعرض لوحة الإدارة</h2><ul style="margin:0;padding-inline-start:20px">
+<li>ملخص أعلى الصفحة بأهم تأخير أو اعتماد ينتظر.</li>
+<li>أرقام: المواقع المقترحة، بانتظار الاعتماد، المعتمدة، الفروع تحت التشغيل، والتوفير من التفاوض.</li>
+<li>«بانتظار اعتمادك»: كل معتمد يشوف مواقعه هو فقط.</li>
+<li>مسار تشغيل الفروع المعتمدة، وخريطة التأخير لكل خطوة.</li>
+<li>الإجراءات المطلوبة مرتبة حسب الأولوية، وجدول كل المواقع.</li>
+<li>البيانات تتحدث من أودو كل دقيقتين، والإدخال والتعديل في أودو فقط.</li></ul></section>
+
+<section><h2>الدخول</h2><div class="note">الكل يدخل بحساب أودو نفسه (البريد وكلمة المرور). اللي ما عنده كلمة مرور يطلب من تقنية المعلومات رابط تعيين كلمة المرور.</div></section>
+</main>
+<footer>إدارة تقنية المعلومات · رسيس</footer>
+</body></html>

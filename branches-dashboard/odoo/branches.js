@@ -1,10 +1,10 @@
 {
 const $=id=>document.getElementById(id);
-const STAGES=[["proposed","مقترح"],["verify","التحقق"],["eval","التقييم"],["neg","اعتماد مبدئي · تفاوض"],["ok","معتمد نهائياً"],["rej","مرفوض"]];
-const SID={3356:"proposed",3357:"verify",3358:"eval",3359:"ok",3360:"neg",3361:"rej"};
+const STAGES=[["proposed","مقترح"],["verify","التفاوض"],["eval","تقييم اللجنة"],["ok","معتمد"],["rej","مرفوض"]];
+const SID={3356:"proposed",3357:"verify",3358:"eval",3359:"ok",3361:"rej"};
 const SKEY={"مقترح":"proposed","التحقق":"verify","التقييم":"eval","معتمد":"ok","معتمد بشرط التفاوض":"neg","مرفوض":"rej"};
 const SC={proposed:["var(--s1)"],verify:["var(--s1)"],eval:["var(--s1)"],ok:["var(--good)","var(--goodtx)"],neg:["var(--warn)","var(--warntx)"],rej:["var(--crit)","var(--crittx)"]};
-const RN={ceo:"الرئيس التنفيذي",sales:"المبيعات",fin:"المالية"};
+const RN={ceo:"الرئيس التنفيذي",vp:"نائب الرئيس التنفيذي",fin:"المدير المالي",sales:"مدير المبيعات"};
 const CLS={A:["ممتاز","حركة عالية، منافسة مقبولة، إيجار مناسب"],B:["جيد","فيه ملاحظة: إيجار عالي أو منافسين كثير، يحتاج تفاوض"],C:["ضعيف","موقع احتياطي، يُرفض غالباً"]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=x=>x==null?"—":Number(x).toLocaleString("en-US");
@@ -23,18 +23,18 @@ const pill=k=>{const s=STAGES.find(x=>x[0]==k)||["","—"],c=SC[k]||["var(--idle
 const P=22,TPL=23;
 function rpc(model,method,args,kw){return fetch("/web/dataset/call_kw/"+model+"/"+method,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",method:"call",id:Date.now(),params:{model,method,args,kwargs:kw||{}}})}).then(r=>r.json()).then(j=>{if(j.error){const m=(j.error.data&&j.error.data.message)||j.error.message;if(/Session|expired/i.test(m))location.href="/web/login?redirect=/branches";throw new Error(m)}return j.result})}
 const d10=s=>s?String(s).slice(0,10):"";
-const PF=["x_br_pm_ok","x_br_appr_final","name","stage_id","create_date","date_last_stage_update","x_br_city","x_br_site","x_br_area","x_br_class","x_br_phase","x_br_comp_count","x_br_competitors","x_br_grace","x_br_map_url","x_br_rent_requested","x_br_rent_per_m2","x_br_vat","x_br_rent_target","x_br_rent_final","x_br_score","x_br_reason","x_br_appr_ceo","x_br_appr_sales","x_br_appr_fin"];
+const PF=["x_br_pm_ok","x_br_appr_final","name","stage_id","create_date","date_last_stage_update","x_br_city","x_br_site","x_br_area","x_br_class","x_br_phase","x_br_comp_count","x_br_competitors","x_br_grace","x_br_map_url","x_br_rent_requested","x_br_rent_per_m2","x_br_vat","x_br_rent_target","x_br_rent_final","x_br_score","x_br_reason","x_br_appr_ceo","x_br_appr_vp","x_br_appr_sales","x_br_appr_fin"];
 let LAST=null;
 async function fetchAll(){
  const si=await fetch("/web/session/get_session_info",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",method:"call",params:{}})}).then(r=>r.json()).then(j=>j.result||{});
  if(!si.uid){location.href="/web/login?redirect=/branches";throw 0}
- const pj=(await rpc("project.project","read",[[P],["x_br_approver_ceo","x_br_approver_sales","x_br_approver_fin"]]))[0]||{};
- const role=["ceo","sales","fin"].find(r=>(pj["x_br_approver_"+r]||[]).includes(si.uid))||"viewer";
+ const pj=(await rpc("project.project","read",[[P],["x_br_approver_ceo","x_br_approver_vp","x_br_approver_sales","x_br_approver_fin"]]))[0]||{};
+ const role=["ceo","vp","sales","fin"].find(r=>(pj["x_br_approver_"+r]||[]).includes(si.uid))||"viewer";
  const props=await rpc("project.task","search_read",[[["project_id","=",P],["x_br_pm_ok","=",true]]],{fields:PF,order:"create_date desc"});
  const ids=props.map(p=>p.id),img={};
  if(ids.length)(await rpc("ir.attachment","search_read",[[["res_model","=","project.task"],["res_id","in",ids],["mimetype","like","image/"]]],{fields:["id","res_id"],order:"id"})).forEach(a=>{if(!img[a.res_id])img[a.res_id]=a.id});
  const f=v=>v===false?null:v;
- const proposals=props.map(p=>({id:p.id,name:p.name,stage:p.stage_id?p.stage_id[1]:"",stage_id:p.stage_id?p.stage_id[0]:0,apf:p.x_br_appr_final||"",created:d10(p.create_date),stage_since:d10(p.date_last_stage_update),city:p.x_br_city||"",site:p.x_br_site||"",area:p.x_br_area||null,cls:p.x_br_class||"",phase:f(p.x_br_phase),comp:f(p.x_br_comp_count),competitors:p.x_br_competitors||"",grace:p.x_br_grace||"",map:p.x_br_map_url||"",rent:p.x_br_rent_requested||null,rent_m2:p.x_br_rent_per_m2||null,target:p.x_br_rent_target||null,final:p.x_br_rent_final||null,reason:p.x_br_reason||"",ap:{ceo:p.x_br_appr_ceo||"",sales:p.x_br_appr_sales||"",fin:p.x_br_appr_fin||""},img:img[p.id]||null}));
+ const proposals=props.map(p=>({id:p.id,name:p.name,stage:p.stage_id?p.stage_id[1]:"",stage_id:p.stage_id?p.stage_id[0]:0,apf:p.x_br_appr_final||"",created:d10(p.create_date),stage_since:d10(p.date_last_stage_update),city:p.x_br_city||"",site:p.x_br_site||"",area:p.x_br_area||null,cls:p.x_br_class||"",phase:f(p.x_br_phase),comp:f(p.x_br_comp_count),competitors:p.x_br_competitors||"",grace:p.x_br_grace||"",map:p.x_br_map_url||"",rent:p.x_br_rent_requested||null,rent_m2:p.x_br_rent_per_m2||null,target:p.x_br_rent_target||null,final:p.x_br_rent_final||null,reason:p.x_br_reason||"",ap:{ceo:p.x_br_appr_ceo||"",vp:p.x_br_appr_vp||"",sales:p.x_br_appr_sales||"",fin:p.x_br_appr_fin||""},img:img[p.id]||null}));
  let steps=[];try{steps=await rpc("project.task","search_read",[[["x_br_step","=",true],["project_id","!=",TPL],["project_id.is_template","=",false]]],{fields:["project_id","name","sequence","date_deadline","x_br_done_date","x_br_planned_days","stage_id","date_last_stage_update","description"],order:"project_id, sequence, id"})}catch(e){}
  const br={};
  steps.forEach(s=>{const pid=s.project_id[0];br[pid]=br[pid]||{id:pid,name:s.project_id[1],steps:[]};
@@ -64,7 +64,7 @@ function draw(){
  const ss=all.filter(s=>!stF||(stF=="late"?s.lateNow:!s.lateNow));
  const prC=PR.filter(p=>!city||p.city==city),pr=prC.filter(p=>!stageF||p.k==stageF);
  const pending=prC.filter(p=>["proposed","verify","eval"].includes(p.k));
- const fin=prC.filter(p=>p.k=="ok"||p.k=="neg");
+ const fin=prC.filter(p=>p.k=="ok");
  const req=fin.reduce((a,p)=>a+(p.rent||0),0),sav=fin.reduce((a,p)=>a+((p.rent&&(p.final||p.target))?p.rent-(p.final||p.target):0),0);
  const late=all.filter(s=>s.lateNow),waitAp=prC.filter(p=>p.k=="eval");
  const at=D&&D.at?new Date(D.at):null;
@@ -75,7 +75,7 @@ function draw(){
   ins.className="insight";ins.innerHTML=`<span class="ic">⚠</span><div><b>${esc(s.name)} متأخر ${B(ld)} يوم في «${esc(st.name)}»</b>${st.owner?`، تابع مع ${esc(st.owner)} اليوم`:""}.${waitAp.length?` و${B(waitAp.length)} مواقع بانتظار الاعتماد.`:""}</div>`;
  }else if(waitAp.length){const o=[...waitAp].sort((a,b)=>b.age-a.age)[0];ins.className="insight";ins.style.borderInlineStartColor="var(--warn)";ins.innerHTML=`<span class="ic">!</span><div><b>${B(waitAp.length)} مواقع بانتظار الاعتماد</b>، أقدمها «${esc(o.label)}» من ${B(o.age)} يوم.</div>`}
  else{ins.className="insight ok";ins.style.borderInlineStartColor="";ins.innerHTML=`<span class="ic">✓</span><div><b>${all.length?"كل الفروع تحت التشغيل ماشية على الخطة.":"لا توجد فروع تحت التشغيل حالياً."}</b> ${B(pending.length)} مواقع قيد الدراسة.</div>`}
- const K=[["مواقع مقترحة",B(prC.length),`${B(pending.length)} قيد الدراسة`],["بانتظار الاعتماد",B(waitAp.length),"في مرحلة التقييم"],["مواقع معتمدة",B(fin.length),`من ${B(prC.length)} · ${B(prC.length?Math.round(fin.length/prC.length*100):0)}%`],["فروع تحت التشغيل",B(all.length),`${B(all.length-late.length)} على الخطة · ${B(late.length)} متأخر`],["التوفير السنوي من التفاوض",`${B(sh(sav))}<small>ر.س</small>`,`${B(req?Math.round(sav/req*100):0)}% من الإيجار المطلوب`]];
+ const K=[["مواقع مقترحة",B(prC.length),`${B(pending.length)} قيد الدراسة`],["بانتظار اللجنة",B(waitAp.length),"في مرحلة التقييم"],["مواقع معتمدة",B(fin.length),`من ${B(prC.length)} · ${B(prC.length?Math.round(fin.length/prC.length*100):0)}%`],["فروع تحت التشغيل",B(all.length),`${B(all.length-late.length)} على الخطة · ${B(late.length)} متأخر`],["التوفير السنوي من التفاوض",`${B(sh(sav))}<small>ر.س</small>`,`${B(req?Math.round(sav/req*100):0)}% من الإيجار المطلوب`]];
  $("kpis").innerHTML=K.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join("");
  // metro
  const NST=Math.max(7,...BR.map(b=>b.steps.length));
@@ -145,7 +145,7 @@ function drawAppr(){
 }
 function decide(id,d,reason){
  const p=PR.find(x=>x.id==id),fin=ME.role=="ceo"&&p&&p.k=="neg";
- const f=fin?"x_br_appr_final":{ceo:"x_br_appr_ceo",sales:"x_br_appr_sales",fin:"x_br_appr_fin"}[ME.role];
+ const f=fin?"x_br_appr_final":{ceo:"x_br_appr_ceo",vp:"x_br_appr_vp",sales:"x_br_appr_sales",fin:"x_br_appr_fin"}[ME.role];
  if(fin&&d=="approved"&&!p.final){const el=$("er"+id);if(el)el.textContent="ما فيه إيجار نهائي بعد. ناصر يكتبه بعد التفاوض.";return}
  const vals={[f]:d};
  if(d=="rejected")vals.x_br_reason=((p&&p.reason)?p.reason+"\n":"")+RN[ME.role]+" (رفض): "+reason.slice(0,500);
