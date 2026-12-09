@@ -46,7 +46,9 @@ async function fetchAll(){
   br[pid].steps.push({name:s.name.replace(/^\d+\.\s*/,""),days:s.x_br_planned_days||null,due:s.date_deadline?d10(s.date_deadline):null,done:done||null,owner:m?m[1].trim():""})});
  const KF=["x_br_status","x_br_contract_start","x_br_contract_end","x_br_contract_months","x_br_rent_annual","x_br_contract_total","x_br_area"];const tids=Object.values(br).filter(b=>b.tid).map(b=>b.tid);if(tids.length){try{(await rpc("project.task","read",[tids,KF])).forEach(t=>{if(br["t"+t.id])br["t"+t.id].k=t})}catch(e){}}
  const bids=Object.values(br).filter(b=>!b.tid).map(b=>+String(b.id).slice(1));if(bids.length){try{(await rpc("project.project","read",[bids,["x_br_status","x_br_contract_start","x_br_contract_end","x_br_contract_months","x_br_rent_annual","x_br_contract_total","x_br_area"]])).forEach(p=>{if(br["p"+p.id])br["p"+p.id].k=p})}catch(e){}}
- return {ok:true,at:new Date().toISOString(),me:{name:si.name,role,uid:si.uid},proposals,branches:Object.values(br)};
+ let cl=[];try{cl=await rpc("project.task","search_read",[[["x_br_close_step","=",true],["project_id.is_template","=",false]]],{fields:["parent_id","name","sequence","date_deadline","stage_id","date_last_stage_update","user_ids"],order:"parent_id, sequence, id"})}catch(e){}
+ const cb={};cl.forEach(s=>{if(!s.parent_id)return;const k=s.parent_id[0];cb[k]=cb[k]||{name:s.parent_id[1],steps:[]};const st=s.stage_id?s.stage_id[0]:0;cb[k].steps.push({name:s.name.replace(/^\d+\.\s*/,"").replace(/\s*\(.*\)$/,""),due:s.date_deadline?d10(s.date_deadline):null,done:st==3368?d10(s.date_last_stage_update):null})});
+ return {ok:true,at:new Date().toISOString(),me:{name:si.name,role,uid:si.uid},proposals,branches:Object.values(br),closing:Object.values(cb)};
 }
 function load(){return fetchAll().then(d=>{LAST=d;set(d)}).catch(e=>{if(!e)return;if(LAST){set({...LAST,ok:false})}else warn("تعذر تحميل البيانات من أودو. تأكد من الاتصال واضغط «تحديث».")})}
 function warn(t){const w=$("warn");w.hidden=!t;w.textContent=t||""}
@@ -60,7 +62,7 @@ function set(d){
   return {...b,steps,cur,lateNow:cur>=0&&steps[cur].due&&steps[cur].due<now,end:last?last.due:null,slip:steps.reduce((a,x)=>a+x.delay,0)}});
  const cities=[...new Set(PR.map(p=>p.city).filter(Boolean))];
  const sel=$("fCity"),v=sel.value;sel.innerHTML=`<option value="">كل المدن</option>`+cities.map(c=>`<option>${esc(c)}</option>`).join("");sel.value=cities.includes(v)?v:"";city=sel.value;
- draw();drawAppr();
+ draw();drawAppr();drawClose();
 }
 
 function draw(){
@@ -126,6 +128,9 @@ function draw(){
  $("tf").innerHTML=pr.length?`<tr><td>الإجمالي</td><td></td><td></td><td>${B(pr.length)} مواقع</td><td></td><td class="n">${B(fmt(pr.reduce((a,p)=>a+(p.area||0),0)))}</td><td class="n">${B(fmt(tr))}</td><td colspan="6"></td></tr>`:"";
 }
 
+function drawClose(){const el=$("closeList"),cd=$("closeCard");if(!el||!cd)return;const L=(LAST&&LAST.closing)||[];cd.hidden=!L.length;cd.style.display=L.length?"":"none";if(!L.length)return;const now=new Date();now.setHours(0,0,0,0);
+ el.innerHTML=`<div class="scroll"><table><thead><tr><th>الفرع</th><th>الخطوة الحالية</th><th class="n">المنجز</th><th class="n">موعدها</th><th class="n">نهاية الإغلاق</th></tr></thead><tbody>${L.map(b=>{const n=b.steps.length,dn=b.steps.filter(x=>x.done).length,cur=b.steps.find(x=>!x.done),due=cur&&cur.due?pd(cur.due):null,late=due&&due<now,end=b.steps.length?b.steps[b.steps.length-1].due:null;
+ return `<tr><td>${esc(b.name)}</td><td>${cur?esc(cur.name):`<span class="pill" style="--c:var(--good);--t:var(--goodtx)">✓ اكتمل الإغلاق</span>`}</td><td class="n">${B(dn)}/${B(n)}</td><td class="n">${cur?(late?`<span class="pill" style="--c:var(--crit);--t:var(--crittx)">✕ متأخرة ${B(days(now,due))} يوم</span>`:dd(due)):"—"}</td><td class="n">${dd(pd(end))}</td></tr>`}).join("")}</tbody></table></div>`}
 function drawAppr(){
  const role=ME.role,card=$("apprCard");
  if(!RN[role]){card.hidden=true;return}

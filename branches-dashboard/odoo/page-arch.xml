@@ -11,7 +11,7 @@
       <div class="sub" id="meta">إدارة المشاريع</div>
     </div></div>
     <div class="filters">
-      <select id="fCity" aria-label="المدينة"></select>
+      <select id="fCity" aria-label="المدينة"/>
       <div class="seg" id="fState"><button data-v="" class="on">كل الفروع</button><button data-v="late">المتأخرة</button><button data-v="ontrack">على الخطة</button></div>
       <button class="clear" id="clr" hidden="hidden">مسح الفلتر</button><span class="topact"><button id="refresh" type="button">تحديث</button><a href="/odoo" id="odooLink" style="display:none">أودو</a><form method="post" action="/web/session/logout" style="display:inline;margin:0"><input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><input type="hidden" name="redirect" value="/web/login?redirect=/branches"/><button type="submit">خروج</button></form></span>
     </div>
@@ -19,48 +19,53 @@
 </div></div>
 <div class="wrap">
 
-  <div class="warnbar" id="warn" hidden="hidden"></div>
-  <div class="insight" id="insight"></div>
-  <div class="kpis" id="kpis"></div>
+  <div class="warnbar" id="warn" hidden="hidden"/>
+  <div class="insight" id="insight"/>
+  <div class="kpis" id="kpis"/>
   <div class="card appr" id="apprCard">
-    <div class="ch"><h2 id="apprTitle">بانتظار اعتمادك</h2><span class="sub" id="apprWho"></span></div>
-    <div class="ac" id="apprList"></div>
+    <div class="ch"><h2 id="apprTitle">بانتظار اعتمادك</h2><span class="sub" id="apprWho"/></div>
+    <div class="ac" id="apprList"/>
     <p class="sub" style="margin:10px 0 0"><b>A ممتاز:</b> حركة عالية، منافسة مقبولة، إيجار مناسب · <b>B جيد:</b> فيه ملاحظة مثل إيجار عالي أو منافسين كثير، يحتاج تفاوض · <b>C ضعيف:</b> موقع احتياطي، يُرفض غالباً.</p>
     
+  </div>
+
+  <div class="card" id="closeCard" hidden="hidden" style="display:none;margin-bottom:16px">
+    <div class="ch"><h2>فروع قيد الإغلاق</h2><small>تبدأ لما تتغير حالة الفرع في أودو إلى «قيد الإغلاق»</small></div>
+    <div id="closeList"/>
   </div>
 
   <div class="grid">
     <div class="card c8">
       <div class="ch"><h2>مسار تشغيل الفروع المعتمدة</h2><small>اضغط على فرع لعرض مواعيد خطواته</small></div>
-      <div class="axis"><span>الفرع</span><div class="stations" id="axis"></div><span style="text-align:end">التسليم المخطط</span></div>
-      <div id="metro"></div>
-      <div class="legend"><span><i style="background:var(--good)"></i>منجزة</span><span><i style="background:var(--card);border:3px solid var(--brandIn)"></i>الخطوة الحالية</span><span><i style="background:var(--crit)"></i>متأخرة عن موعدها</span><span><i style="background:var(--idle)"></i>لم تبدأ</span></div>
+      <div class="axis"><span>الفرع</span><div class="stations" id="axis"/><span style="text-align:end">التسليم المخطط</span></div>
+      <div id="metro"/>
+      <div class="legend"><span><i style="background:var(--good)"/>منجزة</span><span><i style="background:var(--card);border:3px solid var(--brandIn)"/>الخطوة الحالية</span><span><i style="background:var(--crit)"/>متأخرة عن موعدها</span><span><i style="background:var(--idle)"/>لم تبدأ</span></div>
     </div>
     <div class="card c4">
       <div class="ch"><h2>المواقع المقترحة حسب المرحلة</h2><small>اضغط للتصفية</small></div>
-      <div id="funnel"></div>
+      <div id="funnel"/>
       <div class="ch" style="margin:18px 0 6px"><h2>متوسط مدة القرار</h2></div>
-      <div id="cycle" class="sub" style="font-size:14px"></div>
+      <div id="cycle" class="sub" style="font-size:14px"/>
     </div>
 
     <div class="card c7">
       <div class="ch"><h2>التأخير بالأيام في كل خطوة</h2><small>مقابل المدة المخططة</small></div>
-      <div class="hm" id="hm"></div>
-      <div class="scale"><span style="background:var(--h0)"></span>في الموعد<span style="background:var(--h1)"></span>1<span style="background:var(--h2)"></span>2<span style="background:var(--h3)"></span>3<span style="background:var(--h4)"></span>4+ أيام</div>
+      <div class="hm" id="hm"/>
+      <div class="scale"><span style="background:var(--h0)"/>في الموعد<span style="background:var(--h1)"/>1<span style="background:var(--h2)"/>2<span style="background:var(--h3)"/>3<span style="background:var(--h4)"/>4+ أيام</div>
     </div>
     <div class="card c5">
       <div class="ch"><h2>الإجراءات المطلوبة</h2><small>مرتبة حسب الأولوية</small></div>
-      <ul class="acts" id="acts"></ul>
+      <ul class="acts" id="acts"/>
     </div>
 
     <div class="card c12">
       <div class="ch"><h2 id="tblTitle">المواقع المقترحة</h2><small>الإيجار بالريال سنوياً · اضغط عنوان العمود للترتيب</small></div>
-      <div class="scroll"><table class="stack"><thead><tr id="th"></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+      <div class="scroll"><table class="stack"><thead><tr id="th"/></thead><tbody id="tb"/><tfoot id="tf"/></table></div>
     </div>
   </div>
-  <p class="foot" id="foot"></p>
+  <p class="foot" id="foot"/>
 </div>
 
 </div>
-<script t-attf-src="/web/content/70870?v=#{int(datetime.datetime.now().timestamp()//300)}"></script>
+<script t-attf-src="/web/content/70870?v=#{int(datetime.datetime.now().timestamp()//300)}"/>
 </body></html></t>
