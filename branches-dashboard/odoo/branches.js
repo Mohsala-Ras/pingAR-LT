@@ -175,4 +175,6 @@ $("insight").hidden=true;
 $("refresh").onclick=()=>load();
 load();
 setInterval(()=>{if(!document.hidden&&!busy&&!rejOpen)load()},120000);
+
+(async()=>{try{const si=await fetch("/web/session/get_session_info",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",method:"call",params:{}})}).then(r=>r.json()).then(j=>j.result||{});if(!si.uid)return;const u=await rpc("res.users","read",[[si.uid]],{fields:["group_ids"]});const g=(u[0]||{}).group_ids||[];if([102,103,84,85].some(x=>g.includes(x))){const a=document.getElementById("purLink");if(a){a.hidden=false;a.style.display=""}}}catch(e){}})();
 }
