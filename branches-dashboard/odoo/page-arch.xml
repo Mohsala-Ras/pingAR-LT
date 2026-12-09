@@ -13,7 +13,7 @@
     <div class="filters">
       <select id="fCity" aria-label="المدينة"></select>
       <div class="seg" id="fState"><button data-v="" class="on">كل الفروع</button><button data-v="late">المتأخرة</button><button data-v="ontrack">على الخطة</button></div>
-      <button class="clear" id="clr" hidden="hidden">مسح الفلتر</button><span class="topact"><button id="refresh" type="button">تحديث</button><a href="/odoo" id="odooLink" hidden="hidden">أودو</a><form method="post" action="/web/session/logout" style="display:inline;margin:0"><input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><input type="hidden" name="redirect" value="/web/login?redirect=/branches"/><button type="submit">خروج</button></form></span>
+      <button class="clear" id="clr" hidden="hidden">مسح الفلتر</button><span class="topact"><button id="refresh" type="button">تحديث</button><a href="/odoo" id="odooLink" style="display:none">أودو</a><form method="post" action="/web/session/logout" style="display:inline;margin:0"><input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><input type="hidden" name="redirect" value="/web/login?redirect=/branches"/><button type="submit">خروج</button></form></span>
     </div>
   </div>
 </div></div>
